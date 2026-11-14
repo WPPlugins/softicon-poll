@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "softicon/poll",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "title": "Poll",
   "category": "widgets",
   "description": "Ask a question and let visitors vote. Votes are saved on your own site.",
@@ -14,6 +14,25 @@
     "question"
   ],
   "textdomain": "softicon-poll",
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "card",
+      "label": "Card"
+    },
+    {
+      "name": "minimal",
+      "label": "Minimal"
+    },
+    {
+      "name": "pill",
+      "label": "Pill"
+    }
+  ],
   "attributes": {
     "pollId": {
       "type": "string",
@@ -44,6 +63,14 @@
       "type": "number",
       "default": 0
     },
+    "shuffle": {
+      "type": "boolean",
+      "default": false
+    },
+    "columns": {
+      "type": "number",
+      "default": 0
+    },
     "showResults": {
       "type": "string",
       "default": "after"
@@ -56,6 +83,10 @@
       "type": "boolean",
       "default": true
     },
+    "sortResults": {
+      "type": "boolean",
+      "default": false
+    },
     "closed": {
       "type": "boolean",
       "default": false
@@ -64,9 +95,21 @@
       "type": "string",
       "default": ""
     },
+    "countdown": {
+      "type": "boolean",
+      "default": false
+    },
     "loginOnly": {
       "type": "boolean",
       "default": false
+    },
+    "voteText": {
+      "type": "string",
+      "default": ""
+    },
+    "thanksText": {
+      "type": "string",
+      "default": ""
     },
     "animateBars": {
       "type": "boolean",
@@ -91,6 +134,14 @@
     "borderColor": {
       "type": "string",
       "default": ""
+    },
+    "buttonColor": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {
@@ -98,7 +149,19 @@
     "align": [
       "wide",
       "full"
-    ]
+    ],
+    "typography": {
+      "fontSize": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "__experimentalBorder": {
+      "radius": true,
+      "__experimentalDefaultControls": {
+        "radius": true
+      }
+    }
   },
   "example": {
     "attributes": {
